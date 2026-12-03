@@ -18,8 +18,10 @@ architecture. Termux uses bionic, so the binary cannot run as-is. This package:
    during `postinst` and **verifies the checksum**,
 3. patches the ELF interpreter to Termux's glibc loader
    (`$PREFIX/glibc/lib/ld-linux-*.so.*`),
-4. runs it through a launcher that sets up `LD_LIBRARY_PATH`, the Termux CA
-   bundle, and `TMPDIR`, and disables upstream self-update.
+4. embeds the glibc library path in the binary and runs it through a launcher
+   that sets up the Termux CA bundle and `TMPDIR`, and disables upstream
+   self-update. The library path is not exported, so native Termux subprocesses
+   do not try to load glibc libraries.
 
 No `proot` is involved.
 
