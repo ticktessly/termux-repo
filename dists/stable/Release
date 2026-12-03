@@ -5,7 +5,7 @@ Architectures: aarch64 all
 Components: main
 Description: ticktessly custom termux repository
 Suite: stable
-Date: Thu, 03 Dec 2026 14:16:18 +0000
+Date: Thu, 03 Dec 2026 14:28:25 +0000
 SHA256:
  b1c0335d2cc8fb43e3c0da5215a11f1ec5e9fb352f40967ac47dd43ee8e38f13 5516 main/binary-aarch64/Packages
  28ce553779ad8fa038d111f49d4ad582d7bc6488d3a64565dadd44b390d655e6 2320 main/binary-aarch64/Packages.xz
