@@ -16,7 +16,7 @@ DEBS_DIR="$REPO_ROOT/debs"
 mkdir -p "$DEBS_DIR"
 
 VERSION="${COPILOT_CLI_VERSION:-$(cat "$SCRIPT_DIR/VERSION")}"
-DEB_VERSION="${VERSION}-1"
+DEB_VERSION="${VERSION}-2"
 PREFIX="data/data/com.termux/files/usr"
 ARCH="aarch64"
 UP_ARCH="arm64"
@@ -106,6 +106,8 @@ if [ ! -f "$BIN_FILE" ] || [ "$CACHED_VER" != "$DEB_VER" ]; then
 
     echo "copilot-cli: patching ELF interpreter -> $PREFIX/glibc/lib/$LOADER"
     patchelf --set-interpreter "$PREFIX/glibc/lib/$LOADER" "$BIN_FILE"
+    echo "copilot-cli: setting glibc library path -> $PREFIX/glibc/lib"
+    patchelf --force-rpath --set-rpath "$PREFIX/glibc/lib" "$BIN_FILE"
 
     echo "$DEB_VER" > "$STAMP_FILE"
     rm -rf "$TMP"
