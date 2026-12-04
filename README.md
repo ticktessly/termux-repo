@@ -13,6 +13,7 @@ curl -sL https://ticktessly.github.io/termux-repo/install.sh | bash
 | Package | Description | Arch |
 |---------|-------------|------|
 | `curl-cffi` | Browser TLS impersonation for Python (yt-dlp --impersonate) | all |
+| `agentty` | Blazing-fast AI pair programmer, native Bionic build | aarch64 |
 | `muse-code` | Meta's Muse Code AI agent with session/MCP tools | aarch64 |
 | `opencode` | AI-powered coding assistant (v2, no proot) | aarch64 |
 | `antigravity-cli` | Google Antigravity CLI | aarch64 |

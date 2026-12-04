@@ -50,6 +50,14 @@ if ! head -c 4 "$BIN_FILE" | grep -q $'\x7fELF'; then
     echo "Error: CI-built binary is not an ELF executable" >&2
     exit 1
 fi
+# Reject a binary that linked mimalloc. On arm64 its CMake enables
+# -march=armv8.1-a (LSE atomics) unless MI_NO_OPT_ARCH is set, and on a
+# pre-ARMv8.1 Android core that is an immediate SIGILL ("Illegal instruction
+# (core dumped)"). Upstream's Termux recipe disables it for the same reason.
+if grep -aq 'mimalloc:' "$BIN_FILE"; then
+    echo "Error: agentty binary contains mimalloc (rebuild with -DAGENTTY_USE_MIMALLOC=OFF -DMI_NO_OPT_ARCH=ON)" >&2
+    exit 1
+fi
 
 install -Dm755 "$BIN_FILE" "${PKG_DIR}/${PREFIX}/lib/agentty/agentty.bin"
 install -Dm755 "$SCRIPT_DIR/helper/agentty.sh" "${PKG_DIR}/${PREFIX}/bin/agentty"
