@@ -11,6 +11,10 @@ PREFIX="${PREFIX:-/data/data/com.termux/files/usr}"
 REAL_BIN="$PREFIX/lib/copilot-cli/copilot"
 
 # Bionic's termux-exec preload is incompatible with glibc processes.
+# Do NOT export the glibc library directory here: subprocesses inherit the
+# environment, and Termux's native linker would then try to load glibc's
+# libc.so (a GNU ld script, not an ELF) when starting native commands such as
+# bash. The executable's postinst-set RPATH locates the glibc libraries instead.
 unset LD_PRELOAD
 unset LD_LIBRARY_PATH
 
