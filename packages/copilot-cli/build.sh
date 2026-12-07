@@ -16,7 +16,7 @@ DEBS_DIR="$REPO_ROOT/debs"
 mkdir -p "$DEBS_DIR"
 
 VERSION="${COPILOT_CLI_VERSION:-$(cat "$SCRIPT_DIR/VERSION")}"
-DEB_VERSION="${VERSION}-2"
+DEB_VERSION="${VERSION}-3"
 PREFIX="data/data/com.termux/files/usr"
 ARCH="aarch64"
 UP_ARCH="arm64"
@@ -112,6 +112,21 @@ if [ ! -f "$BIN_FILE" ] || [ "$CACHED_VER" != "$DEB_VER" ]; then
     echo "$DEB_VER" > "$STAMP_FILE"
     rm -rf "$TMP"
     trap - EXIT INT TERM
+fi
+
+# The launcher must never export the glibc directory: native Termux
+# subprocesses would resolve libc.so to glibc's GNU ld script and fail to
+# start. The binary carries that path as an RPATH instead, so repair it if an
+# older or interrupted install left the binary without one.
+if [ -f "$BIN_FILE" ]; then
+    CURRENT_RPATH="$(patchelf --print-rpath "$BIN_FILE" 2>/dev/null || true)"
+    case ":$CURRENT_RPATH:" in
+        *":$PREFIX/glibc/lib:"*) ;;
+        *)
+            echo "copilot-cli: repairing glibc RPATH on $BIN_FILE"
+            patchelf --force-rpath --set-rpath "$PREFIX/glibc/lib" "$BIN_FILE"
+            ;;
+    esac
 fi
 
 # glibc reads nsswitch.conf from its own etc dir (where glibc-repo symlinks
