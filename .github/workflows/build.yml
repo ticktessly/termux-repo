@@ -50,18 +50,11 @@ jobs:
               "oh-my-pi": "OMP_VERSION",
               "copilot-cli": "COPILOT_CLI_VERSION",
               "kilo-code": "KILO_VERSION",
-              "agentty": "AGENTTY_VERSION",
-          }
-          # agentty carries its own package revision so a local fix can ship
-          # as 0.9.40-2 without waiting for upstream.
-          pkgrel = {
-              "agentty": (os.environ.get("AGENTTY_PKGREL") or "1").strip(),
           }
           expected = {}
           for package, env_key in package_env.items():
               resolved = (os.environ.get(env_key) or "").strip()
-              rel = pkgrel.get(package, "1")
-              expected[package] = f"{resolved}-{rel}" if resolved else ""
+              expected[package] = f"{resolved}-1" if resolved else ""
 
           try:
               packages = subprocess.check_output(
@@ -135,100 +128,6 @@ jobs:
       - name: Build kilo-code (aarch64)
         if: steps.version-check.outputs.build_kilo_code == 'true'
         run: bash packages/kilo-code/build.sh
-
-      # --- agentty: NDK cross-compile ---
-      - name: Read agentty version
-        if: steps.version-check.outputs.build_agentty == 'true'
-        run: |
-          {
-            echo "AGENTTY_VERSION=$(cat packages/agentty/VERSION)"
-            echo "AGENTTY_PKGREL=$(cat packages/agentty/PKGREL)"
-          } >> "$GITHUB_ENV"
-
-      - name: Set up NDK r30
-        if: steps.version-check.outputs.build_agentty == 'true'
-        id: setup-ndk
-        uses: nttld/setup-ndk@v1
-        with:
-          ndk-version: r30
-
-      - name: Checkout agentty sources
-        if: steps.version-check.outputs.build_agentty == 'true'
-        uses: actions/checkout@v4
-        with:
-          repository: 1ay1/agentty
-          ref: v${{ env.AGENTTY_VERSION }}
-          submodules: recursive
-          path: agentty-src
-
-      - name: Apply Android patches
-        if: steps.version-check.outputs.build_agentty == 'true'
-        run: |
-          # Strict apply: a patch that no longer matches must fail the build,
-          # not silently ship a binary that still crashes on Android.
-          git -C agentty-src/third_party/claybin apply \
-            "$GITHUB_WORKSPACE/packages/agentty/android-probe.patch"
-
-          # Assert the guard actually landed. Without it, clay::probe_host()
-          # issues landlock_create_ruleset (444), which Android's seccomp
-          # policy answers with SIGSYS before the TUI can start.
-          grep -q 'defined(__ANDROID__)' \
-            agentty-src/third_party/claybin/src/plan/probe.cpp
-
-          # The epoll/claybin CMake fixes now live upstream. If a future
-          # version pins an older submodule, fail here with a clear message
-          # instead of at link time.
-          for f in \
-            agentty-src/third_party/maya/third_party/jaal/CMakeLists.txt \
-            agentty-src/third_party/claybin/CMakeLists.txt; do
-            grep -q 'CMAKE_SYSTEM_NAME STREQUAL "Android"' "$f" || {
-              echo "Error: $f does not recognise Android; re-add the old patch" >&2
-              exit 1
-            }
-          done
-
-      - name: Build OpenSSL + nghttp2 for Android
-        if: steps.version-check.outputs.build_agentty == 'true'
-        env:
-          ANDROID_NDK_HOME: ${{ steps.setup-ndk.outputs.ndk-path }}
-        run: |
-          ANDROID_NDK_HOME="$ANDROID_NDK_HOME" \
-            bash packages/agentty/build-deps-android.sh arm64-v8a "$GITHUB_WORKSPACE/agentty-deps/arm64-v8a"
-
-      - name: Configure and build agentty
-        if: steps.version-check.outputs.build_agentty == 'true'
-        env:
-          ANDROID_NDK_HOME: ${{ steps.setup-ndk.outputs.ndk-path }}
-        run: |
-          DEP="$GITHUB_WORKSPACE/agentty-deps/arm64-v8a"
-          export PKG_CONFIG_PATH="$DEP/lib/pkgconfig"
-          # AGENTTY_USE_MIMALLOC=OFF is load-bearing on Android, matching
-          # upstream's Termux recipe. mimalloc's CMake turns MI_OPT_ARCH on by
-          # default on arm64, which compiles it with -march=armv8.1-a (LSE
-          # atomics). Upstream only sets MI_NO_OPT_ARCH for standalone builds,
-          # and we build with AGENTTY_STANDALONE=OFF, so leaving mimalloc on
-          # produces an allocator that SIGILLs on every pre-ARMv8.1 core
-          # (Cortex-A53/A72 etc.). MI_NO_OPT_ARCH is belt-and-suspenders in
-          # case a future upstream re-enables the allocator by default.
-          cmake -S agentty-src -B agentty-build-arm64-v8a -G Ninja \
-            -DCMAKE_TOOLCHAIN_FILE="$ANDROID_NDK_HOME/build/cmake/android.toolchain.cmake" \
-            -DANDROID_ABI=arm64-v8a -DANDROID_PLATFORM=android-24 \
-            -DCMAKE_BUILD_TYPE=Release \
-            -DCMAKE_PREFIX_PATH="$DEP" \
-            -DCMAKE_EXE_LINKER_FLAGS="-L$DEP/lib" \
-            -DOPENSSL_ROOT_DIR="$DEP" \
-            -DOPENSSL_SSL_LIBRARY="$DEP/lib/libssl.so" \
-            -DOPENSSL_CRYPTO_LIBRARY="$DEP/lib/libcrypto.so" \
-            -DOPENSSL_INCLUDE_DIR="$DEP/include" \
-            -DAGENTTY_AUTO_PULL_SUBMODULES=OFF -DAGENTTY_AUTO_PULL_MAYA=OFF \
-            -DAGENTTY_STANDALONE=OFF -DAGENTTY_BUILD_TESTS=OFF \
-            -DAGENTTY_USE_MIMALLOC=OFF -DMI_NO_OPT_ARCH=ON \
-            -DMAYA_NATIVE_TUNING=OFF
-          cmake --build agentty-build-arm64-v8a --target agentty -j"$(nproc)"
-
-      - name: Build agentty (aarch64)
-        if: steps.version-check.outputs.build_agentty == 'true'
-        run: AGENTTY_BIN="$GITHUB_WORKSPACE/agentty-build-arm64-v8a/agentty" bash packages/agentty/build.sh aarch64
 
       - name: Compress large debs with upx if needed
         if: steps.version-check.outputs.build == 'true'
