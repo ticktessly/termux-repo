@@ -18,10 +18,10 @@ SHA1: c7c85d68de2bbbc122d168079dcc675479e71a1b
 SHA256: 968ce2530de033950e441729db0698d8dd8f56dc653f8c4cd563b1ca4ad77fe9
 
 Package: antigravity-cli
-Version: 1.4.12-1
+Version: 1.5.25-1
 Architecture: aarch64
 Maintainer: ticktessly <246650556+ticktessly@users.noreply.github.com>
-Installed-Size: 218199
+Installed-Size: 292312
 Depends: glibc-repo, glibc, resolv-conf, ca-certificates
 Section: devel
 Priority: optional
@@ -29,14 +29,14 @@ Homepage: https://antigravity.google/cli
 Description: Google Antigravity CLI - AI coding agent
  Antigravity CLI brings multi-step reasoning, multi-file editing, tool
  calling, and persistent history to your terminal.
-Filename: pool/main/antigravity-cli_1.4.12-1_termux_aarch64.deb
-Size: 44938028
-MD5sum: 97aa38a733511965ae3e8886bf264762
-SHA1: dbfa6b5e5432f8d28706cc59bd675f213952c768
-SHA256: fdf50cd316c4326132ac67a9d1541dbf8780b761e59b3113293d8b2e54bbc17b
+Filename: pool/main/antigravity-cli_1.5.25-1_termux_aarch64.deb
+Size: 76436128
+MD5sum: a10ac2482cfbe62029e71bf8e2531f5d
+SHA1: 40521527e577e0b7e1b0939549e6eb840f5d25cc
+SHA256: 61d10026615aeb07e4c339d14e93aff7c48f40a65e68ee135cdb6291e3eda091
 
 Package: copilot-cli
-Version: 1.0.105-1
+Version: 1.0.121-3
 Architecture: aarch64
 Maintainer: ticktessly <246650556+ticktessly@users.noreply.github.com>
 Installed-Size: 8
@@ -50,11 +50,11 @@ Description: GitHub Copilot CLI (unofficial Termux port)
  an active Copilot subscription. The ~180 MB upstream binary is downloaded
  and checksum-verified at install time. Authenticate with COPILOT_GITHUB_TOKEN
  or 'copilot login --device-code'.
-Filename: pool/main/copilot-cli_1.0.105-1_termux_aarch64.deb
-Size: 5004
-MD5sum: a473ce2fa2dadb0813649a00f25a0468
-SHA1: 5125cf2a78cff616f2f9baaa2aaabbfbd0d35889
-SHA256: 6ad2b5fca19df165090fca024ab78fa457c1a5cef53099e720637d37b3ade8cb
+Filename: pool/main/copilot-cli_1.0.121-3_termux_aarch64.deb
+Size: 5388
+MD5sum: 73209f24708b3a735b395fff7b5c4a7f
+SHA1: 452d479515ff7383cd1a09fab80fd4d951cf4ada
+SHA256: afefceaebb1f284cdd0cc33db285d5836f5df915ed369dd02e2d19a7331e8b13
 
 Package: kilo-code
 Version: 7.8.40-1
@@ -79,10 +79,10 @@ SHA1: a3952b9f6a5e6667b86ca97d69da612abe1fd82e
 SHA256: 1a654c110bc5640e3812b313997f2355b3a439b8b7ca85ba74955709932b2af2
 
 Package: muse-code
-Version: 1.4.14.r7309.1-1
+Version: 1.4.25.r9361.1-1
 Architecture: aarch64
 Maintainer: ticktessly <246650556+ticktessly@users.noreply.github.com>
-Installed-Size: 362886
+Installed-Size: 406214
 Depends: python, ca-certificates, proot
 Section: devel
 Priority: optional
@@ -90,14 +90,14 @@ Homepage: https://dev.meta.ai
 Description: Terminal-based AI coding agent powered by Meta's Muse Spark
  Packed with an interactive curses TUI session picker,
  and multi-agent MCP configuration management.
-Filename: pool/main/muse-code_1.4.14.r7309.1-1_termux_aarch64.deb
-Size: 76929072
-MD5sum: 275c53cec95ca1b3ddf264a14c022fc1
-SHA1: 32ee388c2212a440d211d58f1fa3168d63f0c6b4
-SHA256: cda7b51dd44052437d62b757758ed2c83d9f5b470bd4ba5fa9d9a7cc1014dc41
+Filename: pool/main/muse-code_1.4.25.r9361.1-1_termux_aarch64.deb
+Size: 92064376
+MD5sum: a81539ae6baae618cf09fcbf88abd292
+SHA1: c92bda01e7175af82280b016c74da1a25744aefe
+SHA256: 81f5bd7b8ab5059f64c3fa0b0ecb79e9f7598c87054382db2157c2561b951890
 
 Package: oh-my-pi
-Version: 18.15.0-1
+Version: 19.4.8-1
 Architecture: aarch64
 Maintainer: ticktessly <246650556+ticktessly@users.noreply.github.com>
 Installed-Size: 2
@@ -109,17 +109,17 @@ Description: Oh-My-Pi - a coding agent with the IDE wired in
  Plugin manager for Pi - think oh-my-zsh but for Pi. Install themes,
  agents, commands, and tools with a single command. Uses glibc bridge
  for Termux compatibility. Binary downloaded on first run.
-Filename: pool/main/oh-my-pi_18.15.0-1_termux_aarch64.deb
+Filename: pool/main/oh-my-pi_19.4.8-1_termux_aarch64.deb
 Size: 2096
-MD5sum: 05dd7fe466f6b1d57b9df7af03f8717a
-SHA1: b600f7cdc6c9a5108eab23569ec99366868a8365
-SHA256: d537250524f163d3599724eddf8911de131d3b14fd7cb1d2d87363f07681dfda
+MD5sum: e766eb83898c401d317824ccf0a7d91f
+SHA1: 438fe3782aadae33928240ad7831da9ffdcd976e
+SHA256: f167999d7ef23a12c11fe77811ddf0b2ed15748b250e445faaaa83a5b150331c
 
 Package: opencode
-Version: 2.2.5-1
+Version: 2.4.5-1
 Architecture: aarch64
 Maintainer: ticktessly <246650556+ticktessly@users.noreply.github.com>
-Installed-Size: 242684
+Installed-Size: 259772
 Depends: glibc-repo, glibc, ripgrep, jq, nodejs-lts
 Conflicts: opencode-legacy
 Section: devel
@@ -128,8 +128,8 @@ Homepage: https://github.com/anomalyco/opencode
 Description: AI-powered coding assistant for the terminal (v2)
  OpenCode is an interactive AI coding assistant that runs in your terminal.
  Runs on the glibc bridge with an exec-spawn shim; no proot required.
-Filename: pool/main/opencode_2.2.5-1_termux_aarch64.deb
-Size: 87154808
-MD5sum: d56746c00cb01c6c1f7a39f4f03aad9f
-SHA1: ac24d49202877bc632596b315dd06a6aaf50ea6c
-SHA256: 05cf838e4a8ed591f788f04f65c121ee91d08358f27e12dd592e52968faa1b33
+Filename: pool/main/opencode_2.4.5-1_termux_aarch64.deb
+Size: 99549024
+MD5sum: 1a357dbb62cfdf67d8810fbeaa8f1a4a
+SHA1: ed9c3c5d210bb0ee7870bc48f3362bbcc2c42a60
+SHA256: c23a9a1d6dbb5fa2007d9a18253157773141cb7951bf9f97123cf21ebb6c6da2
