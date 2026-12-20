@@ -18,10 +18,10 @@ SHA1: c7c85d68de2bbbc122d168079dcc675479e71a1b
 SHA256: 968ce2530de033950e441729db0698d8dd8f56dc653f8c4cd563b1ca4ad77fe9
 
 Package: antigravity-cli
-Version: 1.5.30-1
+Version: 1.6.1-1
 Architecture: aarch64
 Maintainer: ticktessly <246650556+ticktessly@users.noreply.github.com>
-Installed-Size: 316568
+Installed-Size: 339608
 Depends: glibc-repo, glibc, resolv-conf, ca-certificates
 Section: devel
 Priority: optional
@@ -29,14 +29,14 @@ Homepage: https://antigravity.google/cli
 Description: Google Antigravity CLI - AI coding agent
  Antigravity CLI brings multi-step reasoning, multi-file editing, tool
  calling, and persistent history to your terminal.
-Filename: pool/main/antigravity-cli_1.5.30-1_termux_aarch64.deb
-Size: 86030812
-MD5sum: 81ca6f407f8dd6362290e08a7426be1a
-SHA1: ab51255e7b03883db7dce8e0a47b97098edaf85f
-SHA256: 271a4ddee583da09a68212f3d5fad8da3512b0bfb62b3c91139ad1b55eb3dfd3
+Filename: pool/main/antigravity-cli_1.6.1-1_termux_aarch64.deb
+Size: 93303216
+MD5sum: 2474c577c4632e48cb114046a9606853
+SHA1: 230b4e18557e22b272a8a6a1d7f3289cd668de0f
+SHA256: 55ed779d65da9a9748143d3a4367023672e86bc6e7a049346e46b173d60b64c5
 
 Package: copilot-cli
-Version: 1.0.119-3
+Version: 1.0.129-3
 Architecture: aarch64
 Maintainer: ticktessly <246650556+ticktessly@users.noreply.github.com>
 Installed-Size: 8
@@ -50,17 +50,17 @@ Description: GitHub Copilot CLI (unofficial Termux port)
  an active Copilot subscription. The ~180 MB upstream binary is downloaded
  and checksum-verified at install time. Authenticate with COPILOT_GITHUB_TOKEN
  or 'copilot login --device-code'.
-Filename: pool/main/copilot-cli_1.0.119-3_termux_aarch64.deb
+Filename: pool/main/copilot-cli_1.0.129-3_termux_aarch64.deb
 Size: 5388
-MD5sum: 33fcdce8c531d00e5bff5f851da0dd4a
-SHA1: 5f64d57df1165a8beab30e35c2bc42058ce29f23
-SHA256: cd990024421f20382a789920e380dbff3466cfdceb75f7bcec84e100109ea9d4
+MD5sum: aa74ba1c7b420ed1cc69de5b2d3c655b
+SHA1: 2a0f21bcdf6a1d0a8dbf74d72afdeb8f243b4170
+SHA256: a786425e72347f5f57b0865f708dff4365e530241531eb56d04b19d7cfb8750b
 
 Package: kilo-code
-Version: 7.8.40-1
+Version: 7.10.0-1
 Architecture: aarch64
 Maintainer: ticktessly <246650556+ticktessly@users.noreply.github.com>
-Installed-Size: 324855
+Installed-Size: 334649
 Depends: glibc-repo, glibc, ripgrep, git, nodejs-lts, ca-certificates, bash
 Conflicts: kilocode
 Replaces: kilocode
@@ -72,17 +72,17 @@ Description: Kilo Code CLI - open source AI coding agent for the terminal
  and the CLI. This package runs the upstream glibc binary on Termux's glibc
  bridge with an exec-spawn shim; no proot required. The binary and its
  runtime assets are bundled; update via APT, not 'kilo upgrade'.
-Filename: pool/main/kilo-code_7.8.40-1_termux_aarch64.deb
-Size: 54551908
-MD5sum: 26b4d21d2d4a58a49c31beffcba7bfdc
-SHA1: a3952b9f6a5e6667b86ca97d69da612abe1fd82e
-SHA256: 1a654c110bc5640e3812b313997f2355b3a439b8b7ca85ba74955709932b2af2
+Filename: pool/main/kilo-code_7.10.0-1_termux_aarch64.deb
+Size: 55218632
+MD5sum: 096b72eef99cc3afbfda8b8514773f5e
+SHA1: cb2b6eff36549c50ce05636ce0d763c407051bc7
+SHA256: 404ce835dbffcdca390a02533910c137de476306b133e97f9a96cded6bc50158
 
 Package: muse-code
-Version: 1.4.28.r10562.1-1
+Version: 1.5.1.r11278.1-1
 Architecture: aarch64
 Maintainer: ticktessly <246650556+ticktessly@users.noreply.github.com>
-Installed-Size: 411398
+Installed-Size: 448883
 Depends: python, ca-certificates, proot
 Section: devel
 Priority: optional
@@ -90,14 +90,14 @@ Homepage: https://dev.meta.ai
 Description: Terminal-based AI coding agent powered by Meta's Muse Spark
  Packed with an interactive curses TUI session picker,
  and multi-agent MCP configuration management.
-Filename: pool/main/muse-code_1.4.28.r10562.1-1_termux_aarch64.deb
-Size: 94731960
-MD5sum: 1c8095296832a39135bdc51d91517612
-SHA1: 53f0d70bfa76fe50bd14144dec62f81cafc3927f
-SHA256: a138ab21cceaf7384e163a525c54c597ba53e3b741b7825cca7d490cbea09f58
+Filename: pool/main/muse-code_1.5.1.r11278.1-1_termux_aarch64.deb
+Size: 92828808
+MD5sum: e948faee6cd826ae3f30f6ae17ad37b6
+SHA1: 26b1b6d9ac9ee63e41a41d7861d7fa778987fe90
+SHA256: 1503d06ec2644bedc253f20ff7298a8a43f3a309949398cbef86ad31c380a0a3
 
 Package: oh-my-pi
-Version: 18.12.2-1
+Version: 19.8.4-1
 Architecture: aarch64
 Maintainer: ticktessly <246650556+ticktessly@users.noreply.github.com>
 Installed-Size: 2
@@ -109,17 +109,17 @@ Description: Oh-My-Pi - a coding agent with the IDE wired in
  Plugin manager for Pi - think oh-my-zsh but for Pi. Install themes,
  agents, commands, and tools with a single command. Uses glibc bridge
  for Termux compatibility. Binary downloaded on first run.
-Filename: pool/main/oh-my-pi_18.12.2-1_termux_aarch64.deb
+Filename: pool/main/oh-my-pi_19.8.4-1_termux_aarch64.deb
 Size: 2096
-MD5sum: e903ca326ccb3dd125f002267bc28817
-SHA1: 243422b7605fe252eba5a8e2e61306735b1e7c15
-SHA256: d815b84f17571e0585ca82bd32ef4a231183551f99622cea1ba8f68521a24f17
+MD5sum: 125b34bbf55403e53f6a10925730e3f6
+SHA1: 59c1a4e4cdde3fbdc06594b837fb42c93cdf1349
+SHA256: 3b501d543b08e468036a25c571b007c43b963c9dbfbd06c0b35987401937e619
 
 Package: opencode
-Version: 2.5.1-1
+Version: 2.6.1-1
 Architecture: aarch64
 Maintainer: ticktessly <246650556+ticktessly@users.noreply.github.com>
-Installed-Size: 261628
+Installed-Size: 256828
 Depends: glibc-repo, glibc, ripgrep, jq, nodejs-lts
 Conflicts: opencode-legacy
 Section: devel
@@ -128,8 +128,8 @@ Homepage: https://github.com/anomalyco/opencode
 Description: AI-powered coding assistant for the terminal (v2)
  OpenCode is an interactive AI coding assistant that runs in your terminal.
  Runs on the glibc bridge with an exec-spawn shim; no proot required.
-Filename: pool/main/opencode_2.5.1-1_termux_aarch64.deb
-Size: 100160296
-MD5sum: 0b705e4107d368ae2be85e30057b29d4
-SHA1: fe3c4c31d41d433dbd529aae9017a606e72589b9
-SHA256: 87ff40170a18637ecedd4ddf860c92e36d4c9e809aff730a1a86178757459515
+Filename: pool/main/opencode_2.6.1-1_termux_aarch64.deb
+Size: 90220072
+MD5sum: 58b07d956a5251c0291d1aa33c140c22
+SHA1: 073376c735ef55694e340982df6dedbe50e1e4ad
+SHA256: 343ade58bbba45a5112aba44c560b2a82f118bf70d1a52523f23a3acf0c2f521
